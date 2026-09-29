@@ -18,7 +18,7 @@ def menu(request):
 
 class BookingCreateView(CreateView):
     model = Booking
-    # FIX: Using only fields that actually exist in your model
+    # Using only fields that actually exist in your model
     fields = ['table', 'booking_date', 'booking_time', 'guest_count']
     template_name = 'booking/booking_form.html'
     success_url = reverse_lazy('my_bookings')
