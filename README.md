@@ -18,7 +18,7 @@ Clear instructions written in plain English.
 
 As a user, I want to see the most up to date menu.
 As a user, I want to be able to pick a date and time that is suitable.
-As a user, I 
+As a user, I want to be able to cancel and adjust my booking.
 As a user, I want to be able to easily contact content creators for feedback or changes.
 As a user, I want the content to be accessible for anyone with diverse needs.
 
@@ -41,9 +41,6 @@ Wireframes were designed using balsamiq tool. Following best practices, mobile v
 ### Design Choices 
 
 Typography
-
-
-### Images
 
 ### Responsiveness
 
@@ -123,15 +120,21 @@ XXL    Desktop               Good              Good                   Good      
 HTML I have used HTML Validation Service. I have tested the HTML file and it came back without errors.
 
 
-New Reservation Page: W3C HTML Validator
+![htmlvalidator](static/images/pythonvalid1.png)
+![htmlvalidator](static/images/pythonvalid2.png)
+![htmlvalidator](static/images/pythonvalid3.png)
+
 CSS CSS Code for the webpage was validated on W3C CSS Validation Service. There were no errors relating CSS code for this website.
+
+![csscode](static/images/cssvalid.png)
 
 W3C CSS Validator 
 
-
 JavaScript JS Code was validated on JSHint. No errors identified. 
 
-JS Validation Image.
+![javacode](static/images/javavalid.png)
+
+
 
 ### User Story Testing
 
@@ -158,6 +161,8 @@ I have used web accessibility evaluation tool WAVEcTool which helps to determine
 ### WAVE
 
 In addition to WAVE testing, I have tested my webpagefor colour contrast accessibility on Colour Contrast Accessibility Validator.
+
+![wavescreenshot](static/images/wavetest.png)
 
 
 ### Lighthouse Testing
@@ -209,7 +214,7 @@ Code Institute
 
 ### Code Inspiration and Learning Content
 
-### Visual Content
+Manu
 
 ### Images
 
