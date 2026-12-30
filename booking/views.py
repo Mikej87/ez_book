@@ -24,6 +24,10 @@ class BookingCreateView(LoginRequiredMixin, CreateView):
     template_name = 'booking/booking_form.html'
     success_url = reverse_lazy('my_bookings')
 
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        return super().form_valid(form)
+
 
 class BookingListView(LoginRequiredMixin, ListView):
     model = Booking
@@ -42,6 +46,9 @@ class BookingUpdateView(LoginRequiredMixin, UpdateView):
     template_name = 'booking/booking_form.html'
     success_url = reverse_lazy('my_bookings')
 
+    def get_queryset(self):
+        return Booking.objects.filter(user=self.request.user)
+
 
 # User cancels booking
 
@@ -49,7 +56,7 @@ class BookingDeleteView(LoginRequiredMixin, DeleteView):
     model = Booking
     template_name = 'booking/booking_confirm_delete.html'
     success_url = reverse_lazy('my_bookings')
+
+    def get_queryset(self):
+        return Booking.objects.filter(user=self.request.user)
         
-    def form_valid(self, form):
-        form.instance.user = self.request.user
-        return super().form_valid(form)
