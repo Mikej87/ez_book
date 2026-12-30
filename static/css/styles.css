@@ -136,3 +136,20 @@ p {
     padding: 5px 15px;
 }
 
+/* Home hero panel */
+.hero-panel {
+    background-color: rgba(20, 20, 20, 0.92);
+    color: whitesmoke;
+}
+
+.hero-panel h1,
+.hero-panel p {
+    background-color: transparent;
+    color: whitesmoke;
+}
+
+/* Feature columns: heading above text, uniform */
+.row .col-md-4 h3,
+.row .col-md-4 p {
+    display: block;
+}
