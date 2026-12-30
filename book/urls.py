@@ -5,6 +5,7 @@ from booking import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('django.contrib.auth.urls')),
+    path('register/', views.register, name='register'),
     path('', views.home, name='home'),
     path('bookings/', views.BookingListView.as_view(), name='my_bookings'),
     path('bookings/new/', views.BookingCreateView.as_view(),
@@ -15,3 +16,4 @@ urlpatterns = [
           name='booking_delete'),
     path('menu/', views.menu, name='menu'),
 ]
+    
