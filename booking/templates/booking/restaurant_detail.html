@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block body_class %}{% if restaurant.name == 'MJ Takeaway' %}takeaway-page{% else %}home-page{% endif %}{% endblock %}
+
+{% block content %}
+<div class="p-5 mb-4 rounded-3 shadow-sm text-center hero-panel">
+    <h1 class="display-5 fw-bold">{{ restaurant.name }}</h1>
+    <p class="col-md-8 fs-4 mx-auto">{{ restaurant.description }}</p>
+    {% if restaurant.address %}
+        <p>{{ restaurant.address }}</p>
+    {% endif %}
+    <a class="btn btn-primary btn-lg" href="{% url 'booking_create' %}?restaurant={{ restaurant.pk }}" role="button">Book a Table</a>
+</div>
+
+<h2>Menu</h2>
+<div class="row text-center mt-4">
+    {% for dish in dishes %}
+        <div class="col-md-4">
+            <h3>{{ dish.name }}</h3>
+            <p>{{ dish.description }}<br>£{{ dish.price }}</p>
+        </div>
+    {% empty %}
+        <p>No dishes yet for this restaurant.</p>
+    {% endfor %}
+</div>
+
+<p class="mt-4"><a href="{% url 'home' %}">← Back to all restaurants</a></p>
+{% endblock %}

@@ -153,3 +153,26 @@ p {
 .row .col-md-4 p {
     display: block;
 }
+
+/* Restaurant cards and detail page */
+.restaurant-card {
+    background-color: rgba(20, 20, 20, 0.92);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.restaurant-card h3,
+.restaurant-card p {
+    background-color: transparent;
+    color: whitesmoke;
+    display: block;
+}
+
+/* MJ Takeaway page */
+.takeaway-page {
+    background-image: url('../images/fishnchips.png');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+}

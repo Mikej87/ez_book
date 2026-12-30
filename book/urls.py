@@ -7,6 +7,7 @@ urlpatterns = [
     path('accounts/', include('django.contrib.auth.urls')),
     path('register/', views.register, name='register'),
     path('', views.home, name='home'),
+    path('restaurants/<int:pk>/', views.restaurant_detail, name='restaurant_detail'),
     path('bookings/', views.BookingListView.as_view(), name='my_bookings'),
     path('bookings/new/', views.BookingCreateView.as_view(),
           name='booking_create'),

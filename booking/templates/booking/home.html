@@ -2,29 +2,30 @@
 {% block body_class %}home-page{% endblock %}
 {% load static %}
 {% block content %}
+<h2 class="text-center mt-5">Choose a Restaurant</h2>
+<div class="row text-center mt-4">
+    {% for restaurant in restaurants %}
+        <div class="col-md-6">
+            <div class="restaurant-card">
+                <h3>{{ restaurant.name }}</h3>
+                <p>{{ restaurant.description }}</p>
+                <p><a class="btn btn-primary btn-lg" href="{% url 'restaurant_detail' restaurant.pk %}">View {{ restaurant.name }}</a></p>
+            </div>
+        </div>
+    {% empty %}
+        <p>No restaurants yet.</p>
+    {% endfor %}
+</div>
 
-<div class="p-5 mb-4 rounded-3 shadow-sm text-center hero-panel">        <h1 class="display-5 fw-bold">Fernando's Restaurant</h1>
-        <p class="col-md-8 fs-4 mx-auto">
-            Reserve your table in seconds. Manage your bookings, explore our menu, and enjoy a seamless dining experience.
-        </p>
-        <hr class="my-4">
-            <a class="btn btn-primary btn-lg" href="{% url 'booking_create' %}" role="button">Book a Table Now</a>
-        
-    </div>
+<div class="p-5 mb-4 rounded-3 shadow-sm text-center hero-panel">
+    <h1 class="display-5 fw-bold">Fernando's Restaurant</h1>
+    <p class="col-md-8 fs-4 mx-auto">
+        Reserve your table in seconds. Manage your bookings, explore our menu, and enjoy a seamless dining experience.
+    </p>
+    <hr class="my-4">
+    <a class="btn btn-primary btn-lg" href="{% url 'booking_create' %}" role="button">Book a Table Now</a>
 </div>
 
 <div class="row text-center mt-5">
-    <div class="col-md-4">
-        <h3>Fast Booking</h3>
-        <p>Real-time availability checking to ensure you always get your spot.</p>
-    </div>
-    <div class="col-md-4">
-        <h3>Manage History</h3>
-        <p>View, edit, or cancel your reservations anytime from your dashboard.</p>
-    </div>
-    <div class="col-md-4">
-        <h3>Great Food</h3>
-        <p>Browse our menu and prepare for a world-class meal.</p>
-    </div>
-</div>
-{% endblock %}
+
+    {% endblock %}

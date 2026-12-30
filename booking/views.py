@@ -1,24 +1,35 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect
 from django.shortcuts import render
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
 from django.contrib.auth.mixins import LoginRequiredMixin
-from .models import Booking, Dish
-
+from .models import Booking, Dish, Restaurant, Table
 
 
 # HOME PAGE
 
 
 def home(request):
-    return render(request, 'booking/home.html')
+    restaurants = Restaurant.objects.all()
+    return render(request, 'booking/home.html', {'restaurants': restaurants})
 
 
 def menu(request):
     dishes = Dish.objects.all()
     return render(request, 'booking/menu.html', {'dishes': dishes})
+
+
+def restaurant_detail(request, pk):
+    restaurant = get_object_or_404(Restaurant, pk=pk)
+    dishes = Dish.objects.filter(restaurant=restaurant)
+    tables = Table.objects.filter(restaurant=restaurant)
+    return render(request, 'booking/restaurant_detail.html', {
+        'restaurant': restaurant,
+        'dishes': dishes,
+        'tables': tables,
+    })
 
 
 class BookingCreateView(LoginRequiredMixin, CreateView):
