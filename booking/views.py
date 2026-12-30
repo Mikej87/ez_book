@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
+from django.contrib.auth.mixins import LoginRequiredMixin
 from .models import Booking, Dish
 
 
@@ -16,7 +17,7 @@ def menu(request):
     return render(request, 'booking/menu.html', {'dishes': dishes})
 
 
-class BookingCreateView(CreateView):
+class BookingCreateView(LoginRequiredMixin, CreateView):
     model = Booking
     # Using only fields that actually exist in your model
     fields = ['table', 'booking_date', 'booking_time', 'guest_count']
@@ -24,18 +25,18 @@ class BookingCreateView(CreateView):
     success_url = reverse_lazy('my_bookings')
 
 
-class BookingListView(ListView):
+class BookingListView(LoginRequiredMixin, ListView):
     model = Booking
     template_name = 'booking/my_bookings.html'
     context_object_name = 'bookings'
 
     def get_queryset(self):
-        return Booking.objects.all()
+        return Booking.objects.filter(user=self.request.user).order_by('-booking_date', '-booking_time')
 
 
 # User edits a booking
 
-class BookingUpdateView(UpdateView):
+class BookingUpdateView(LoginRequiredMixin, UpdateView):
     model = Booking
     fields = ['booking_date', 'guest_count']
     template_name = 'booking/booking_form.html'
@@ -44,7 +45,11 @@ class BookingUpdateView(UpdateView):
 
 # User cancels booking
 
-class BookingDeleteView(DeleteView):
+class BookingDeleteView(LoginRequiredMixin, DeleteView):
     model = Booking
     template_name = 'booking/booking_confirm_delete.html'
     success_url = reverse_lazy('my_bookings')
+        
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        return super().form_valid(form)
